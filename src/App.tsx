@@ -60,14 +60,14 @@ Enjoy!
       </header>
 
       {/* Main Content (Split View) */}
-      <main className="flex-1 flex overflow-hidden">
-        {/* Left Pane: Editor */}
-        <div className="w-1/2 border-r border-gray-700 flex flex-col min-w-[300px] print:hidden">
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        {/* Top/Left Pane: Editor */}
+        <div className="w-full h-1/2 md:w-1/2 md:h-full border-b md:border-b-0 md:border-r border-gray-700 flex flex-col print:hidden">
           <Editor value={markdown} onChange={setMarkdown} />
         </div>
 
-        {/* Right Pane: Preview */}
-        <div className="w-1/2 flex flex-col min-w-[300px] bg-white text-black">
+        {/* Bottom/Right Pane: Preview */}
+        <div className="w-full h-1/2 md:w-1/2 md:h-full flex flex-col bg-white text-black">
           <Preview markdown={debouncedMarkdown} />
         </div>
       </main>

@@ -38,7 +38,7 @@ const Preview: React.FC<PreviewProps> = memo(({ markdown }) => {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-auto bg-white p-8 md:p-12 print:p-0 print:overflow-visible">
+      <div className="flex-1 overflow-auto bg-white p-4 sm:p-8 md:p-12 print:p-0 print:overflow-visible">
         <div 
           id="printable-content"
           ref={previewRef} 
