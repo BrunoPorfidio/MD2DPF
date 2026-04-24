@@ -9,7 +9,8 @@
 /* Print Styles */
 @media print {
   @page {
-    margin: 0; /* Removes browser headers and footers */
+    /* Set repeating margins on every page. Most browsers let users disable default headers via dialog overlay if they don't want them */
+    margin: 20mm; 
     size: auto;
   }
   
@@ -20,9 +21,10 @@
     overflow: visible !important;
     display: block !important;
     position: static !important;
+    background: transparent !important;
   }
 
-  /* Force hide non-printable elements, overriding the display: block !important above */
+  /* Force hide non-printable elements */
   .no-print, .print\:hidden {
     display: none !important;
   }
@@ -32,14 +34,16 @@
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 20mm !important; /* Add padding to simulate page margins */
+    padding: 0 !important;
   }
 
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     background: white;
-    color: black;
+    color: #111;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
   }
 
   /* Ensure background colors are printed */
@@ -48,17 +52,56 @@
     print-color-adjust: exact !important;
   }
 
+  /* Page Break Control for Professional Appearance */
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  pre, code, blockquote, table, img, svg, .mermaid, .react-syntax-highlighter-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Table enhancements for print */
+  .prose table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  .prose th, .prose td {
+    border: 1px solid #d1d5db !important;
+    padding: 8px 12px !important;
+  }
+  .prose th {
+    background-color: #f3f4f6 !important;
+  }
+
   /* Ensure Mermaid diagrams scale correctly */
   .mermaid svg {
     max-width: 100% !important;
     height: auto !important;
+    page-break-inside: avoid;
   }
 
-  /* Ensure code blocks wrap in print */
-  pre {
+  /* Ensure code blocks wrap in print and hide scrollbars */
+  pre, code, .markdown-body div[class*="language-"] {
     white-space: pre-wrap !important;
     word-break: break-word !important;
     overflow-x: hidden !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+  * {
+    scrollbar-width: none !important;
   }
 
   .markdown-body {
@@ -106,6 +149,13 @@
   --tw-prose-pre-bg: #1f2937;
   --tw-prose-th-borders: #d1d5db;
   --tw-prose-td-borders: #e5e7eb;
+}
+
+/* Prevent line numbers from being selectable */
+.react-syntax-highlighter-line-number {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  pointer-events: none !important;
 }
 
 @theme {

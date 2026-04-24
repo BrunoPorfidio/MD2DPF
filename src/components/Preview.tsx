@@ -38,11 +38,11 @@ const Preview: React.FC<PreviewProps> = memo(({ markdown }) => {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-auto bg-white p-4 sm:p-8 md:p-12 print:p-0 print:overflow-visible">
+      <div className="flex-1 overflow-auto bg-gray-200 p-4 sm:p-8 md:p-12 print:bg-white print:p-0 print:overflow-visible">
         <div 
           id="printable-content"
           ref={previewRef} 
-          className="markdown-body prose max-w-none prose-pre:bg-[#1e1e1e] prose-pre:text-[#d4d4d4] prose-headings:font-bold prose-h1:text-3xl prose-h2:text-2xl prose-a:text-blue-600 hover:prose-a:underline"
+          className="mx-auto max-w-[850px] bg-white p-8 sm:p-16 sm:px-20 shadow-xl rounded-sm print:shadow-none print:max-w-none print:p-0 print:m-0 print:rounded-none markdown-body prose prose-slate max-w-none prose-pre:bg-[#1e1e1e] prose-pre:text-[#d4d4d4] prose-headings:font-bold prose-headings:tracking-tight prose-h1:text-4xl prose-h1:border-b prose-h1:pb-4 prose-h1:mb-8 prose-h2:text-2xl prose-h2:border-b prose-h2:pb-2 prose-h2:mt-10 prose-h3:text-xl prose-a:text-blue-600 hover:prose-a:underline print:prose-a:text-[#111827]"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -89,8 +89,10 @@ const Preview: React.FC<PreviewProps> = memo(({ markdown }) => {
                       style={vscDarkPlus as any}
                       language={language || 'text'}
                       PreTag="div"
-                      className="rounded-lg my-4! bg-[#1e1e1e]!"
+                      className="rounded-lg !my-4 !bg-[#1e1e1e] print:!overflow-x-hidden"
                       showLineNumbers={true}
+                      wrapLongLines={true}
+                      lineNumberStyle={{ userSelect: 'none', WebkitUserSelect: 'none', MozUserSelect: 'none', msUserSelect: 'none', opacity: 0.5 }}
                       {...props}
                     >
                       {content}
@@ -101,7 +103,7 @@ const Preview: React.FC<PreviewProps> = memo(({ markdown }) => {
                 // Inline code styling
                 return (
                   <code 
-                    className={`${className || ''} bg-gray-200! text-gray-900! px-1.5 py-0.5 rounded-md font-mono text-sm border border-gray-300 leading-none whitespace-normal break-all`} 
+                    className={`${className || ''} !bg-[#e5e7eb] !text-[#111827] px-1.5 py-0.5 rounded-md font-mono text-sm border border-[#d1d5db] leading-none whitespace-normal break-all`} 
                     {...props}
                   >
                     {children}
